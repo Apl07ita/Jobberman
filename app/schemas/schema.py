@@ -20,16 +20,17 @@ class JobCreate(JobBase):
     pass
 
 class Job(JobBase):
-    pass 
+    jid: int 
 
-class JobUpdate(JobBase):
-    position : Annotated[ Optional[str], Field(..., min_length=2)]
-    company: Annotated[ Optional[str], Field(..., min_length=2)]
-    industry: Annotated[ Optional[str], Field(..., min_length=2)]
+
+class JobUpdate(BaseModel):
+    position : Annotated[ Optional[str], Field(..., min_length=2)] = None
+    company: Annotated[ Optional[str], Field(..., min_length=2)] = None
+    industry: Annotated[ Optional[str], Field(..., min_length=2)]  = None
     role: Optional[str] | None = None 
-    location: Annotated[ Optional[str], Field(..., min_length=2)]
-    date_posted: Optional[datetime.date] 
-    date_applied: Optional[datetime.date]
-    connection: Optional[str]
-    salary: Annotated[Optional[float], Field(gt=0) ]
+    location: Annotated[ Optional[str], Field(..., min_length=2)]  = None
+    date_posted: Optional[datetime.date]  = None
+    date_applied: Optional[datetime.date]   = None
+    connection: Optional[str]  = None
+    salary: Annotated[Optional[float], Field(gt=0) ]  = None
     status: Literal['interview', 'rejected', 'ghosted', 'offer']
