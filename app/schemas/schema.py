@@ -1,23 +1,57 @@
-from pydantic import BaseModel , Field
-from typing import Literal , Optional , Annotated
+from pydantic import BaseModel , Field , ConfigDict , EmailStr
+from typing import Literal , Optional , Annotated  , List
 import datetime
+from app.models.models import JobApplications ,User
+
+
+
+class UserBase(BaseModel):
+    model_config = ConfigDict(arbitrary_types_allowed=True)
+
+    
+    username: Annotated[str , Field(min_length=2)]
+    gmail: EmailStr
+    age: Annotated[int , Field(gt=2,lt=100)]
+    gender: Literal['M','F']
+
+
+    
+
+
+class UserResponse(UserBase):
+    id: int
+
+class UserCreate(UserBase):
+    pass
+
+class UserUpdate(UserBase):
+    username: Annotated[Optional[str] , Field(min_length=2)] = None
+    gmail: Optional[EmailStr] = None
+    age: Annotated[Optional[int] , Field(gt=2,lt=100)]= None
+    gender: Optional[Literal['M','F']] = None
 
 
 class JobBase(BaseModel):
+    model_config = ConfigDict(arbitrary_types_allowed=True)
+
     position : Annotated[str, Field(..., min_length=2)]
-    company: Annotated[str, Field(..., min_length=2)]
     industry: Annotated[str, Field(..., min_length=2)]
-    location: Annotated[str, Field(..., min_length=2)]
+    location: Optional[str]
     date_applied: datetime.date 
     salary: Annotated[float, Field(gt=0) ]
-    status: Literal['interview', 'rejected', 'ghosted', 'offer']
+    status: Literal['Pending', 'Interview','Ghosted', 'Offer']
+    company: Annotated[str, Field(..., min_length=2)]
+
 
 
 class JobCreate(JobBase):
-    pass
+    user_id: int 
 
 class Job(JobBase):
     id: int 
+    user_id: int
+    user: UserResponse
+
 
 
 class JobUpdate(BaseModel):
@@ -27,4 +61,8 @@ class JobUpdate(BaseModel):
     location: Annotated[ Optional[str], Field(..., min_length=2)]  = None
     date_applied: Optional[datetime.date]   = None
     salary: Annotated[Optional[float], Field(gt=0) ]  = None
-    status: Literal['interview', 'rejected', 'ghosted', 'Hired']
+    status: Optional[Literal['Pending', 'Interview','Ghosted', 'Offer']] = None
+    user_id: Optional[float]  = None
+
+
+

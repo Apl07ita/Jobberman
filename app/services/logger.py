@@ -10,7 +10,7 @@ sh = logging.StreamHandler(sys.stdout)
 sh.setLevel(logging.DEBUG)
 sh.setFormatter(formatter)
 
-fh = logging.FileHandler('app\logs\app.log')
+fh = logging.FileHandler('app.log')
 fh.setLevel(logging.DEBUG)
 fh.setFormatter(formatter)
 logger.addHandler(sh)

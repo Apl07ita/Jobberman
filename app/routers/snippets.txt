@@ -1,0 +1,15 @@
+for i , job in enumerate(fake_job_db):
+                 if job['jid'] == jid:
+                      stored_job_model = Job(**job)
+                      update_data = update.model_dump(exclude_unset=True)
+                      updated_job = stored_job_model.model_copy(update=update_data)
+                      fake_job_db[i] = jsonable_encoder(updated_job)
+            return updated_job
+
+
+
+location: Mapped[str]
+    date_applied: Mapped[datetime.date] =  mapped_column(Date)
+    salary: Mapped[float]
+    status:Mapped[str] 
+    company_id

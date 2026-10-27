@@ -1,0 +1,223 @@
+2026-10-22 12:38:50,284 - app.services.logger - INFO - Starting Application
+2026-10-22 12:45:03,399 - app.services.logger - INFO - Creating new job applications
+2026-10-22 12:45:03,482 - app.services.logger - DEBUG - Error Connecting to the database: 'JobCreate' object has no attribute 'name'
+2026-10-22 12:47:03,020 - app.services.logger - INFO - Starting Application
+2026-10-22 12:47:35,719 - app.services.logger - INFO - Creating new job applications
+2026-10-22 12:49:48,368 - app.services.logger - INFO - Starting Application
+2026-10-22 12:51:40,914 - app.services.logger - INFO - Creating new job applications
+2026-10-22 12:51:40,916 - app.services.logger - DEBUG - Error Connecting to the database: 'JobCreate' object has no attribute 'name'
+2026-10-22 12:53:37,219 - app.services.logger - INFO - Starting Application
+2026-10-22 12:53:40,191 - app.services.logger - INFO - Creating new job applications
+2026-10-22 12:53:40,492 - app.services.logger - DEBUG - Error Connecting to the database: (sqlite3.IntegrityError) NOT NULL constraint failed: company_details.location
+[SQL: INSERT INTO company_details (name, location) VALUES (?, ?)]
+[parameters: ('flutterwave', None)]
+(Background on this error at: https://sqlalche.me/e/21/gkpj)
+2026-10-23 16:18:16,671 - app.services.logger - INFO - Starting Application
+2026-10-23 16:19:08,186 - app.services.logger - INFO - Starting Application
+2026-10-23 16:29:36,223 - app.services.logger - INFO - Starting Application
+2026-10-23 16:47:12,977 - app.services.logger - INFO - Starting Application
+2026-10-23 16:49:22,591 - app.services.logger - INFO - Creating new job applications
+2026-10-23 16:49:22,683 - app.services.logger - DEBUG - Error Connecting to the database: (sqlite3.IntegrityError) NOT NULL constraint failed: company_details.location
+[SQL: INSERT INTO company_details (name, location) VALUES (?, ?)]
+[parameters: ('Meta', None)]
+(Background on this error at: https://sqlalche.me/e/21/gkpj)
+2026-10-23 16:52:02,114 - app.services.logger - INFO - Starting Application
+2026-10-23 16:52:12,121 - app.services.logger - DEBUG - Error Connecting to the database: 1 validation error:
+  {'type': 'string_too_short', 'loc': ('body', 'location'), 'msg': 'String should have at least 2 characters', 'input': '', 'ctx': {'min_length': 2}}
+
+  File "C:\Users\JKLL\Desktop\RMP\mini_builds\exploring_api_development\jobberman\app\routers\jobs.py", line 51, in create_job
+    POST /jobs/
+2026-10-23 16:53:11,442 - app.services.logger - INFO - Starting Application
+2026-10-23 16:53:33,329 - app.services.logger - DEBUG - Error Connecting to the database: 1 validation error:
+  {'type': 'string_too_short', 'loc': ('body', 'location'), 'msg': 'String should have at least 2 characters', 'input': '', 'ctx': {'min_length': 2}}
+
+  File "C:\Users\JKLL\Desktop\RMP\mini_builds\exploring_api_development\jobberman\app\routers\jobs.py", line 51, in create_job
+    POST /jobs/
+2026-10-23 16:55:18,648 - app.services.logger - INFO - Starting Application
+2026-10-23 16:55:59,263 - app.services.logger - INFO - Creating new job applications
+2026-10-23 16:55:59,342 - app.services.logger - DEBUG - Error Connecting to the database: (sqlite3.OperationalError) no such column: company_details.location
+[SQL: INSERT INTO job_application_table (position, industry, location, date_applied, company_id, salary, status) VALUES (?, ?, company_details.location, ?, ?, ?, ?)]
+[parameters: ('string', 'string', '2026-10-23', 1, 180000.0, 'interview')]
+(Background on this error at: https://sqlalche.me/e/21/e3q8)
+2026-10-23 16:57:07,024 - app.services.logger - INFO - Starting Application
+2026-10-23 16:57:09,212 - app.services.logger - INFO - Creating new job applications
+2026-10-23 16:57:09,215 - app.services.logger - DEBUG - Error Connecting to the database: Could not determine join condition between parent/child tables on relationship Company.job_applications - there are no foreign keys linking these tables.  Ensure that referencing columns are associated with a ForeignKey or ForeignKeyConstraint, or specify a 'primaryjoin' expression.
+2026-10-23 16:58:25,894 - app.services.logger - INFO - Starting Application
+2026-10-23 16:59:22,161 - app.services.logger - INFO - Creating new job applications
+2026-10-23 16:59:22,164 - app.services.logger - DEBUG - Error Connecting to the database: Could not determine join condition between parent/child tables on relationship Company.job_applications - there are no foreign keys linking these tables.  Ensure that referencing columns are associated with a ForeignKey or ForeignKeyConstraint, or specify a 'primaryjoin' expression.
+2026-10-23 17:11:22,730 - app.services.logger - INFO - Starting Application
+2026-10-23 17:11:32,731 - app.services.logger - INFO - Creating new job applications
+2026-10-23 17:11:32,733 - app.services.logger - DEBUG - Error Connecting to the database: Could not determine join condition between parent/child tables on relationship Company.job_applications - there are no foreign keys linking these tables.  Ensure that referencing columns are associated with a ForeignKey or ForeignKeyConstraint, or specify a 'primaryjoin' expression.
+2026-10-23 17:13:30,313 - app.services.logger - INFO - Starting Application
+2026-10-23 17:13:49,233 - app.services.logger - INFO - Creating new job applications
+2026-10-23 17:13:49,275 - app.services.logger - DEBUG - Error Connecting to the database: 'JobApplications' object has no attribute 'append'
+2026-10-23 17:15:16,918 - app.services.logger - INFO - Starting Application
+2026-10-23 17:15:41,892 - app.services.logger - INFO - Creating new job applications
+2026-10-23 17:15:41,943 - app.services.logger - DEBUG - Error Connecting to the database: 'Company' object has no attribute 'append'
+2026-10-23 17:22:57,380 - app.services.logger - INFO - Starting Application
+2026-10-23 17:23:01,003 - app.services.logger - INFO - Creating new job applications
+2026-10-23 17:23:01,544 - app.services.logger - DEBUG - Error Connecting to the database: 1 validation error:
+  {'type': 'string_type', 'loc': ('response', 'company'), 'msg': 'Input should be a valid string', 'input': <app.models.models.Company object at 0x0000015F05521310>}
+
+  File "C:\Users\JKLL\Desktop\RMP\mini_builds\exploring_api_development\jobberman\app\routers\jobs.py", line 51, in create_job
+    POST /jobs/
+2026-10-23 17:24:02,789 - app.services.logger - INFO - Starting Application
+2026-10-23 17:24:09,168 - app.services.logger - INFO - Creating new job applications
+2026-10-23 17:24:09,340 - app.services.logger - DEBUG - Error Connecting to the database: 1 validation error:
+  {'type': 'string_type', 'loc': ('response', 'company'), 'msg': 'Input should be a valid string', 'input': <app.models.models.Company object at 0x0000023FB60C1310>}
+
+  File "C:\Users\JKLL\Desktop\RMP\mini_builds\exploring_api_development\jobberman\app\routers\jobs.py", line 51, in create_job
+    POST /jobs/
+2026-10-23 17:34:51,177 - app.services.logger - INFO - Starting Application
+2026-10-23 17:35:21,199 - app.services.logger - DEBUG - Error Connecting to the database: 1 validation error:
+  {'type': 'is_instance_of', 'loc': ('body', 'company'), 'msg': 'Input should be an instance of Company', 'input': 'string', 'ctx': {'class': 'Company'}}
+
+  File "C:\Users\JKLL\Desktop\RMP\mini_builds\exploring_api_development\jobberman\app\routers\jobs.py", line 51, in create_job
+    POST /jobs/
+2026-10-23 17:38:26,616 - app.services.logger - INFO - Starting Application
+2026-10-23 17:38:33,468 - app.services.logger - DEBUG - Error Connecting to the database: 1 validation error:
+  {'type': 'is_instance_of', 'loc': ('body', 'company'), 'msg': 'Input should be an instance of Company', 'input': 'string', 'ctx': {'class': 'Company'}}
+
+  File "C:\Users\JKLL\Desktop\RMP\mini_builds\exploring_api_development\jobberman\app\routers\jobs.py", line 51, in create_job
+    POST /jobs/
+2026-10-23 17:40:56,611 - app.services.logger - INFO - Starting Application
+2026-10-23 17:41:09,306 - app.services.logger - DEBUG - Error Connecting to the database: 1 validation error:
+  {'type': 'is_instance_of', 'loc': ('body', 'company'), 'msg': 'Input should be an instance of Company', 'input': 'string', 'ctx': {'class': 'Company'}}
+
+  File "C:\Users\JKLL\Desktop\RMP\mini_builds\exploring_api_development\jobberman\app\routers\jobs.py", line 51, in create_job
+    POST /jobs/
+2026-10-23 17:44:15,406 - app.services.logger - INFO - Starting Application
+2026-10-23 17:44:26,493 - app.services.logger - DEBUG - Error Connecting to the database: 1 validation error:
+  {'type': 'is_instance_of', 'loc': ('body', 'company'), 'msg': 'Input should be an instance of Company', 'input': 'string', 'ctx': {'class': 'Company'}}
+
+  File "C:\Users\JKLL\Desktop\RMP\mini_builds\exploring_api_development\jobberman\app\routers\jobs.py", line 51, in create_job
+    POST /jobs/
+2026-10-23 17:48:03,938 - app.services.logger - INFO - Starting Application
+2026-10-23 17:48:39,820 - app.services.logger - INFO - Starting Application
+2026-10-23 17:51:32,758 - app.services.logger - INFO - Starting Application
+2026-10-23 17:51:33,430 - app.services.logger - INFO - Creating new job applications
+2026-10-23 17:51:33,443 - app.services.logger - DEBUG - Error Connecting to the database: Could not determine join condition between parent/child tables on relationship Company.job_applications - there are no foreign keys linking these tables.  Ensure that referencing columns are associated with a ForeignKey or ForeignKeyConstraint, or specify a 'primaryjoin' expression.
+2026-10-23 17:54:18,192 - app.services.logger - INFO - Starting Application
+2026-10-23 17:54:24,225 - app.services.logger - INFO - Creating new job applications
+2026-10-23 17:54:24,335 - app.services.logger - DEBUG - Error Connecting to the database: (sqlite3.OperationalError) table job_application_table has no column named company
+[SQL: INSERT INTO job_application_table (position, industry, location, date_applied, salary, status, company) VALUES (?, ?, ?, ?, ?, ?, ?)]
+[parameters: ('string', 'string', 'string', '2026-10-23', 180000.0, 'interview', 'string')]
+(Background on this error at: https://sqlalche.me/e/21/e3q8)
+2026-10-23 17:56:53,732 - app.services.logger - INFO - Starting Application
+2026-10-23 17:59:17,541 - app.services.logger - INFO - Starting Application
+2026-10-23 18:00:00,477 - app.services.logger - INFO - Creating new job applications
+2026-10-23 18:00:00,484 - app.services.logger - DEBUG - Error Connecting to the database: (sqlite3.OperationalError) table job_application_table has no column named company
+[SQL: INSERT INTO job_application_table (position, industry, location, date_applied, salary, status, company) VALUES (?, ?, ?, ?, ?, ?, ?)]
+[parameters: ('string', 'string', 'string', '2026-10-23', 1.0, 'interview', 'string')]
+(Background on this error at: https://sqlalche.me/e/21/e3q8)
+2026-10-23 18:01:37,307 - app.services.logger - INFO - Starting Application
+2026-10-25 09:01:56,000 - app.services.logger - INFO - Starting Application
+2026-10-25 09:15:25,314 - app.services.logger - INFO - Starting Application
+2026-10-25 09:16:41,310 - app.services.logger - INFO - Creating new job applications
+2026-10-25 09:17:48,338 - app.services.logger - INFO - Request to jobs database
+2026-10-25 09:17:48,510 - app.services.logger - DEBUG - Error Connecting to the database: 6 validation errors:
+  {'type': 'missing', 'loc': ('response', 0, 'industry'), 'msg': 'Field required', 'input': ('string', 'string')}
+  {'type': 'missing', 'loc': ('response', 0, 'location'), 'msg': 'Field required', 'input': ('string', 'string')}
+  {'type': 'missing', 'loc': ('response', 0, 'date_applied'), 'msg': 'Field required', 'input': ('string', 'string')}
+  {'type': 'missing', 'loc': ('response', 0, 'salary'), 'msg': 'Field required', 'input': ('string', 'string')}
+  {'type': 'missing', 'loc': ('response', 0, 'status'), 'msg': 'Field required', 'input': ('string', 'string')}
+  {'type': 'missing', 'loc': ('response', 0, 'id'), 'msg': 'Field required', 'input': ('string', 'string')}
+
+  File "C:\Users\JKLL\Desktop\RMP\mini_builds\exploring_api_development\jobberman\app\routers\jobs.py", line 32, in read_jobs
+    GET /jobs
+2026-10-25 09:33:22,520 - app.services.logger - INFO - Starting Application
+2026-10-25 09:34:06,578 - app.services.logger - INFO - Starting Application
+2026-10-25 09:34:25,053 - app.services.logger - INFO - Request to jobs database
+2026-10-25 09:34:25,064 - app.services.logger - DEBUG - Error Connecting to the database: 8 validation errors:
+  {'type': 'missing', 'loc': ('response', 0, 'position'), 'msg': 'Field required', 'input': (<app.models.models.JobApplications object at 0x000001CEC67BAF90>,)}
+  {'type': 'missing', 'loc': ('response', 0, 'industry'), 'msg': 'Field required', 'input': (<app.models.models.JobApplications object at 0x000001CEC67BAF90>,)}
+  {'type': 'missing', 'loc': ('response', 0, 'location'), 'msg': 'Field required', 'input': (<app.models.models.JobApplications object at 0x000001CEC67BAF90>,)}
+  {'type': 'missing', 'loc': ('response', 0, 'date_applied'), 'msg': 'Field required', 'input': (<app.models.models.JobApplications object at 0x000001CEC67BAF90>,)}
+  {'type': 'missing', 'loc': ('response', 0, 'salary'), 'msg': 'Field required', 'input': (<app.models.models.JobApplications object at 0x000001CEC67BAF90>,)}
+  {'type': 'missing', 'loc': ('response', 0, 'status'), 'msg': 'Field required', 'input': (<app.models.models.JobApplications object at 0x000001CEC67BAF90>,)}
+  {'type': 'missing', 'loc': ('response', 0, 'company'), 'msg': 'Field required', 'input': (<app.models.models.JobApplications object at 0x000001CEC67BAF90>,)}
+  {'type': 'missing', 'loc': ('response', 0, 'id'), 'msg': 'Field required', 'input': (<app.models.models.JobApplications object at 0x000001CEC67BAF90>,)}
+
+  File "C:\Users\JKLL\Desktop\RMP\mini_builds\exploring_api_development\jobberman\app\routers\jobs.py", line 32, in read_jobs
+    GET /jobs
+2026-10-25 09:37:33,812 - app.services.logger - INFO - Starting Application
+2026-10-25 09:37:52,915 - app.services.logger - INFO - Starting Application
+2026-10-25 09:38:10,178 - app.services.logger - INFO - Request to jobs database
+2026-10-25 09:38:49,830 - app.services.logger - INFO - Request to jobs database
+2026-10-25 09:39:17,835 - app.services.logger - INFO - Retrieving jobs by id
+2026-10-25 10:09:23,720 - app.services.logger - INFO - Starting Application
+2026-10-25 10:09:48,068 - app.services.logger - DEBUG - Updating (1) Application data 
+2026-10-25 10:10:10,796 - app.services.logger - INFO - Request to jobs database
+2026-10-25 10:11:07,982 - app.services.logger - INFO - Starting Application
+2026-10-25 10:14:04,656 - app.services.logger - INFO - Creating new job applications
+2026-10-25 10:14:58,624 - app.services.logger - INFO - Creating new job applications
+2026-10-25 10:15:10,349 - app.services.logger - INFO - Request to jobs database
+2026-10-25 10:16:20,708 - app.services.logger - INFO - Creating new job applications
+2026-10-25 10:17:41,286 - app.services.logger - INFO - Creating new job applications
+2026-10-25 10:17:51,236 - app.services.logger - INFO - Request to jobs database
+2026-10-25 10:22:20,345 - app.services.logger - INFO - Starting Application
+2026-10-25 10:23:56,681 - app.services.logger - DEBUG - Updating (ID:3) Application data 
+2026-10-25 10:24:54,097 - app.services.logger - INFO - Deleting data
+2026-10-25 10:25:04,051 - app.services.logger - INFO - Request to jobs database
+2026-10-27 16:17:46,213 - app.services.logger - INFO - Starting Application
+2026-10-27 16:25:41,666 - app.services.logger - INFO - Starting Application
+2026-10-27 16:27:14,854 - app.services.logger - INFO - Starting Application
+2026-10-27 16:29:30,673 - app.services.logger - DEBUG - Error Connecting to the database: 'function' object has no attribute 'first'
+2026-10-27 16:32:47,731 - app.services.logger - INFO - Starting Application
+2026-10-27 16:34:28,701 - app.services.logger - INFO - Starting Application
+2026-10-27 16:35:21,307 - app.services.logger - INFO - Starting Application
+2026-10-27 16:37:24,634 - app.services.logger - INFO - Starting Application
+2026-10-27 16:40:25,861 - app.services.logger - INFO - Starting Application
+2026-10-27 16:45:36,967 - app.services.logger - INFO - Starting Application
+2026-10-27 16:47:20,421 - app.services.logger - INFO - Creating new job applications
+2026-10-27 16:47:56,648 - app.services.logger - INFO - Starting Application
+2026-10-27 16:48:03,993 - app.services.logger - INFO - Creating new job applications
+2026-10-27 16:48:44,433 - app.services.logger - INFO - Starting Application
+2026-10-27 16:49:21,550 - app.services.logger - INFO - Starting Application
+2026-10-27 16:49:46,398 - app.services.logger - INFO - Creating new job applications
+2026-10-27 16:50:24,495 - app.services.logger - INFO - Starting Application
+2026-10-27 16:50:33,037 - app.services.logger - INFO - Creating new job applications
+2026-10-27 16:54:03,957 - app.services.logger - INFO - Starting Application
+2026-10-27 16:54:30,310 - app.services.logger - INFO - Creating new job applications
+2026-10-27 16:58:11,898 - app.services.logger - INFO - Starting Application
+2026-10-27 16:58:54,653 - app.services.logger - INFO - Creating new job applications
+2026-10-27 17:00:51,500 - app.services.logger - INFO - Creating new job applications
+2026-10-27 17:01:18,034 - app.services.logger - INFO - Creating new job applications
+2026-10-27 17:04:32,124 - app.services.logger - INFO - Creating new job applications
+2026-10-27 17:06:35,887 - app.services.logger - INFO - Starting Application
+2026-10-27 17:06:54,500 - app.services.logger - INFO - Creating new job applications
+2026-10-27 17:08:04,538 - app.services.logger - INFO - Starting Application
+2026-10-27 17:08:29,169 - app.services.logger - INFO - Creating new job applications
+2026-10-27 17:09:27,239 - app.services.logger - INFO - Starting Application
+2026-10-27 17:10:30,764 - app.services.logger - INFO - Starting Application
+2026-10-27 17:11:06,985 - app.services.logger - INFO - Creating new job applications
+2026-10-27 17:13:00,561 - app.services.logger - INFO - Starting Application
+2026-10-27 17:15:25,241 - app.services.logger - INFO - Starting Application
+2026-10-27 17:39:15,045 - app.services.logger - INFO - Starting Application
+2026-10-27 17:44:11,760 - app.services.logger - INFO - Creating new job applications
+2026-10-27 17:45:20,469 - app.services.logger - INFO - Starting Application
+2026-10-27 17:45:30,992 - app.services.logger - INFO - Creating new job applications
+2026-10-27 17:47:58,055 - app.services.logger - INFO - Starting Application
+2026-10-27 17:52:40,225 - app.services.logger - INFO - Starting Application
+2026-10-27 17:52:49,677 - app.services.logger - INFO - Creating new job applications
+2026-10-27 17:53:29,820 - app.services.logger - INFO - Deleting data
+2026-10-27 17:53:54,260 - app.services.logger - INFO - Starting Application
+2026-10-27 17:56:37,220 - app.services.logger - INFO - Creating new job applications
+2026-10-27 17:57:45,147 - app.services.logger - INFO - Starting Application
+2026-10-27 18:00:05,767 - app.services.logger - INFO - Deleting data
+2026-10-27 18:00:32,010 - app.services.logger - INFO - Starting Application
+2026-10-27 18:00:33,473 - app.services.logger - INFO - Deleting data
+2026-10-27 18:02:48,412 - app.services.logger - INFO - Creating new job applications
+2026-10-27 18:03:06,164 - app.services.logger - INFO - Creating new job applications
+2026-10-27 18:03:52,468 - app.services.logger - INFO - Creating new job applications
+2026-10-27 18:04:11,498 - app.services.logger - INFO - Creating new job applications
+2026-10-27 18:04:41,603 - app.services.logger - INFO - Creating new job applications
+2026-10-27 18:09:11,161 - app.services.logger - DEBUG - Updating (ID:JobApplications.user_id) Application data 
+2026-10-27 18:11:16,979 - app.services.logger - INFO - Starting Application
+2026-10-27 18:12:05,424 - app.services.logger - DEBUG - Updating (ID:JobApplications.user_id) Application data 
+2026-10-27 18:15:14,962 - app.services.logger - DEBUG - Updating (ID:JobApplications.user_id) Application data 
+2026-10-27 18:15:33,521 - app.services.logger - INFO - Starting Application
+2026-10-27 18:15:36,747 - app.services.logger - DEBUG - Updating (ID:JobApplications.user_id) Application data 
+2026-10-27 18:18:28,760 - app.services.logger - INFO - Starting Application
+2026-10-27 18:19:32,131 - app.services.logger - INFO - Starting Application
+2026-10-27 18:28:28,833 - app.services.logger - INFO - Starting Application

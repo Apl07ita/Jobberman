@@ -19,10 +19,9 @@ def create_db_and_tables():
 SessionLocal = sessionmaker(bind=engine)
 
 def get_db():
+    db = SessionLocal()
     try:
-        with SessionLocal() as session:
-            yield session
-    except Exception as e:
-        logger.debug(f'Error Connecting to the database: {e}')
-
+        yield db
+    finally:
+        db.close()
 

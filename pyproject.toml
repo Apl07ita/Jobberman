@@ -3,10 +3,16 @@ name = "jobberman"
 version = "0.1.0"
 requires-python = ">=3.13"
 dependencies = [
+    "alembic>=1.20.1",
     "fastapi[standard]>=0.143.0",
+    "pydantic>=2.14.0",
     "requests>=2.34.2",
     "sqlalchemy>=2.1.4",
 ]
 
 [tool.fastapi]
-entrypoint = "jobberman.main:app"
+entrypoint = "app.main:app"
+
+
+[server]
+port = 8080
