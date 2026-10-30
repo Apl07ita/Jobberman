@@ -16,12 +16,12 @@ app.include_router(jobs.router)
 app.include_router(users.router)
 logger.info('Starting Application')
 
-@app.get('/', response_model=List[Job])
-def home(db: Session = Depends(get_db)):
+@app.get('/', include_in_schema=False ,response_model=List[Job])
+def home(limit: int = 20 , db: Session = Depends(get_db)):
     
     stmt = select(JobApplications)
     applications = db.scalars(stmt).all()
-    return applications
+    return applications[:limit]
 
 
 

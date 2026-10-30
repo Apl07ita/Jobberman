@@ -13,7 +13,7 @@ class User(Base):
     age: Mapped[int]
     gender: Mapped[str]
 
-    job_applications: Mapped[List['JobApplications']] = relationship(back_populates='user')
+    job_applications: Mapped[List['JobApplications']] = relationship(back_populates='user', cascade= 'all , delete')
     
 
 class JobApplications(Base):

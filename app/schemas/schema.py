@@ -2,6 +2,7 @@ from pydantic import BaseModel , Field , ConfigDict , EmailStr
 from typing import Literal , Optional , Annotated  , List
 import datetime
 from app.models.models import JobApplications ,User
+from enum import Enum
 
 
 
@@ -23,6 +24,23 @@ class UserResponse(UserBase):
 
 class UserCreate(UserBase):
     pass
+
+class StatsResponse(BaseModel):
+    user_id: int
+    total_number_of_applications: int
+    number_of_pending_appications: int
+    number_of_ghosted_applications: int
+    number_of_interviews: int
+    number_of_job_offers: int
+    number_of_companies_applied_to: int
+
+class StatusResponse(str , Enum):
+    Pending = 'Pending'
+    Interview = 'Interview'
+    Ghosted = 'Ghosted'
+    Offer = 'Offer'
+
+
 
 class UserUpdate(UserBase):
     username: Annotated[Optional[str] , Field(min_length=2)] = None
@@ -63,6 +81,8 @@ class JobUpdate(BaseModel):
     salary: Annotated[Optional[float], Field(gt=0) ]  = None
     status: Optional[Literal['Pending', 'Interview','Ghosted', 'Offer']] = None
     user_id: Optional[float]  = None
+
+
 
 
 

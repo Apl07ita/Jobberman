@@ -1,5 +1,5 @@
-from fastapi import APIRouter, HTTPException , status , Depends
-from app.schemas.schema import Job , JobCreate , JobUpdate
+from fastapi import APIRouter, HTTPException , status , Depends , Query
+from app.schemas.schema import Job , JobCreate , JobUpdate , StatusResponse
 from app.models.models import JobApplications , User
 from typing import List 
 from app.services.logger import logger
@@ -16,7 +16,7 @@ router = APIRouter(prefix='/jobs',  tags=['jobs'])
 
 
 @router.get('/{jid}', response_model=Job)
-def read_job(jid: int , db: Session = Depends(get_db)):
+def get_application(jid: int , db: Session = Depends(get_db)):
     logger.info('Retrieving jobs by id')
     result = db.execute(select(JobApplications).where(JobApplications.jid == jid))
     application = result.scalars().first()
@@ -28,7 +28,7 @@ def read_job(jid: int , db: Session = Depends(get_db)):
 
 
 @router.post('/', response_model=Job, status_code=201)
-def create_job(job: JobCreate ,db: Session = Depends(get_db)):
+def create_application(job: JobCreate ,db: Session = Depends(get_db)):
     logger.info('Creating new job applications')
 
     result = db.execute(select(User).where(User.id == job.user_id ))
@@ -87,4 +87,11 @@ def delete_job(jid: int, db: Session= Depends(get_db)):
     return {'Ok': True}
 
     
+    
+@router.get('/applications/status')
+def get_applications_by_status(application_status: StatusResponse  = Query(...) , limit: int =20,db: Session= Depends(get_db)):
+     if application_status:
+        result = db.execute(select(JobApplications).filter(JobApplications.status == application_status))
+        applications = result.scalars().all()
+        return applications[:limit]
     
