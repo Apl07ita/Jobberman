@@ -1,14 +1,14 @@
 from fastapi import APIRouter, HTTPException , status , Depends , Query
-from app.schemas.schema import Job , JobCreate , JobUpdate , StatusResponse
+from app.schemas.schema import Job , JobCreate , JobUpdate , StatusResponse 
 from app.models.models import JobApplications , User
-from typing import List 
-from app.services.logger import logger
 from app.database import get_db 
 from sqlalchemy.orm import Session
 from sqlalchemy import select 
+from app.utils import get_current_user
+from typing import Annotated
 
 
-router = APIRouter(prefix='/jobs',  tags=['jobs'])
+router = APIRouter(prefix='/applications',  tags=['jobs'])
 
 
     
@@ -17,25 +17,20 @@ router = APIRouter(prefix='/jobs',  tags=['jobs'])
 
 @router.get('/{jid}', response_model=Job)
 def get_application(jid: int , db: Session = Depends(get_db)):
-    logger.info('Retrieving jobs by id')
-    result = db.execute(select(JobApplications).where(JobApplications.jid == jid))
+    result = db.execute(select(JobApplications).where(JobApplications.id == jid))
     application = result.scalars().first()
     if not application:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND)
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail='Application not found')
     return application
     
     
 
 
 @router.post('/', response_model=Job, status_code=201)
-def create_application(job: JobCreate ,db: Session = Depends(get_db)):
-    logger.info('Creating new job applications')
-
-    result = db.execute(select(User).where(User.id == job.user_id ))
-    user = result.scalars().first()
-    if not user: 
-            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND,  detail= 'User not found')
-
+def create_application(current_user: Annotated[User, Depends(get_current_user)],job: JobCreate ,db: Session = Depends(get_db)):
+    if not current_user:
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail='User not found',
+                            headers={'WWW-Authenticate': 'Bearer'})
     
     application = JobApplications(position=job.position, 
                                   industry=job.industry,
@@ -44,7 +39,7 @@ def create_application(job: JobCreate ,db: Session = Depends(get_db)):
                                   salary=job.salary,
                                   status=job.status,
                                   company=job.company,
-                                  user_id= job.user_id
+                                  user_id= current_user.id
     )
     db.add(application)
     db.commit()
@@ -54,12 +49,10 @@ def create_application(job: JobCreate ,db: Session = Depends(get_db)):
 
 
 @router.patch('/jid}', response_model=Job)
-def update_user_job_info(jid: int , update: JobUpdate , db: Session = Depends(get_db)):
-            logger.debug(f'Updating (ID:{JobApplications.user_id}) Application data ')
-            result = db.execute(select(User).where(User.id == update.user_id ))
-            user = result.scalars().all()
-            if not user: 
-                raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail= 'User not found')
+def update_user_job_info(current_user: Annotated[User, Depends(get_current_user)],jid: int , update: JobUpdate , db: Session = Depends(get_db)):
+            if not current_user:
+                raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail='User not found',
+                            headers={'WWW-Authenticate': 'Bearer'})
 
             result = db.execute(select(JobApplications).where(JobApplications.id == jid))
             application = result.scalars().first()
@@ -76,8 +69,12 @@ def update_user_job_info(jid: int , update: JobUpdate , db: Session = Depends(ge
         
 
 @router.delete('/{jid}')
-def delete_job(jid: int, db: Session= Depends(get_db)):
-    logger.info('Deleting data')
+def delete_job(current_user: Annotated[User, Depends(get_current_user)],jid: int, db: Session= Depends(get_db)):
+
+    if not current_user:
+                raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail='User not found',
+                            headers={'WWW-Authenticate': 'Bearer'})
+    
     result = db.execute(select(JobApplications).where(JobApplications.id == jid))
     application = result.scalars().first()
     if not application:
@@ -88,10 +85,12 @@ def delete_job(jid: int, db: Session= Depends(get_db)):
 
     
     
-@router.get('/applications/status')
+@router.get('/status')
 def get_applications_by_status(application_status: StatusResponse  = Query(...) , limit: int =20,db: Session= Depends(get_db)):
      if application_status:
         result = db.execute(select(JobApplications).filter(JobApplications.status == application_status))
         applications = result.scalars().all()
         return applications[:limit]
+     
+
     

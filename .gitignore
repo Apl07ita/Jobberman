@@ -1,0 +1,13 @@
+# Enviroment Variables
+.env 
+
+# Database
+db/
+.sqlite3
+
+# Virtual Enviroment
+.venv
+
+# Pycache / pyc
+__pycache__/
+*.pyc[cod]

@@ -12,18 +12,23 @@ class UserBase(BaseModel):
     
     username: Annotated[str , Field(min_length=2)]
     gmail: EmailStr
-    age: Annotated[int , Field(gt=2,lt=100)]
-    gender: Literal['M','F']
-
-
     
 
+class UserInDb(UserBase):
+    hashed_password: str
+    
+class UserPublicResponse(BaseModel):
+    username: Annotated[str , Field(min_length=2)]
 
-class UserResponse(UserBase):
+class UserPivateResponse(UserBase):
     id: int
+   
 
-class UserCreate(UserBase):
-    pass
+class UserCreate(BaseModel):
+    username: str
+    gmail: EmailStr
+   
+    password: str 
 
 class StatsResponse(BaseModel):
     user_id: int
@@ -63,12 +68,12 @@ class JobBase(BaseModel):
 
 
 class JobCreate(JobBase):
-    user_id: int 
+   pass
 
 class Job(JobBase):
     id: int 
     user_id: int
-    user: UserResponse
+    user: UserPublicResponse
 
 
 
@@ -83,6 +88,11 @@ class JobUpdate(BaseModel):
     user_id: Optional[float]  = None
 
 
+class Token(BaseModel):
+    access_token: str
+    token_type: str
 
+class Token_data(Token):
+    username: str
 
 

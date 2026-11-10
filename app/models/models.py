@@ -10,8 +10,8 @@ class User(Base):
     id: Mapped[int] = mapped_column(primary_key=True)
     username: Mapped[str] = mapped_column(String(100), unique=True , nullable=False)
     gmail: Mapped[str] = mapped_column(String(100), unique=True , nullable=False)
-    age: Mapped[int]
-    gender: Mapped[str]
+    
+    password: Mapped[str]
 
     job_applications: Mapped[List['JobApplications']] = relationship(back_populates='user', cascade= 'all , delete')
     
