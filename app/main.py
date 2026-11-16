@@ -3,16 +3,16 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 from typing import List 
 from app.routers import jobs , users
-
+from app.config import settings
 from app.schemas.schema import Job
 from app.models.models import JobApplications 
-from app.database import create_db_and_tables , Base , engine , get_db
+from app.database import Base , engine , get_db
 import uvicorn
 
 import debugpy
 
 
-Base.metadata.create_all(bind=engine)
+# Base.metadata.create_all(bind=engine)
 
 
 
@@ -27,7 +27,11 @@ def home(limit: int = 20 , db: Session = Depends(get_db)):
     
     stmt = select(JobApplications)
     applications = db.scalars(stmt).all()
+
     return applications[:limit]
+        
+        
+        
 
 
 

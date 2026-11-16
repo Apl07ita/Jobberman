@@ -1,6 +1,6 @@
 from app.database import Base
 from sqlalchemy.orm import Mapped , mapped_column , relationship
-from sqlalchemy import ForeignKey , Date , String
+from sqlalchemy import ForeignKey , Date , String , Boolean
 from typing import List 
 from datetime import datetime
 
@@ -26,6 +26,7 @@ class JobApplications(Base):
     date_applied: Mapped[datetime.date] =  mapped_column(Date)
     salary: Mapped[float]
     status:Mapped[str] 
+
     company: Mapped[str]
     user_id: Mapped[int] = mapped_column(ForeignKey('users_table.id'),  nullable=False, index=True)
 

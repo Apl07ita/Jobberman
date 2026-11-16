@@ -63,9 +63,13 @@ class JobBase(BaseModel):
     date_applied: datetime.date 
     salary: Annotated[float, Field(gt=0) ]
     status: Literal['Pending', 'Interview','Ghosted', 'Offer']
+    
     company: Annotated[str, Field(..., min_length=2)]
 
 
+    
+    
+    
 
 class JobCreate(JobBase):
    pass
