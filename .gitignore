@@ -11,3 +11,7 @@ db/
 # Pycache / pyc
 __pycache__/
 *.pyc[cod]
+
+# Logs
+/logs 
+*.log 

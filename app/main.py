@@ -8,10 +8,13 @@ from app.schemas.schema import Job
 from app.models.models import JobApplications 
 from app.database import Base , engine , get_db
 import uvicorn
-
+from app.logging_config import setup_logging
+import logging
 import debugpy
 
+setup_logging()
 
+logger = logging.getLogger(__name__)
 # Base.metadata.create_all(bind=engine)
 
 
@@ -21,14 +24,20 @@ app = FastAPI()
 app.include_router(jobs.router)
 app.include_router(users.router)
 
+logger.info('Application started sucessfully')
+
+
 
 @app.get('/', include_in_schema=False ,response_model=List[Job])
 def home(limit: int = 20 , db: Session = Depends(get_db)):
-    
-    stmt = select(JobApplications)
-    applications = db.scalars(stmt).all()
+    logger.info('Fetching Application data')
+    try:
+        stmt = select(JobApplications)
+        applications = db.scalars(stmt).all()
 
-    return applications[:limit]
+        return applications[:limit]
+    except Exception as e:
+        logger.exception('Failed to fetch application', exc_info=True)
         
         
         
