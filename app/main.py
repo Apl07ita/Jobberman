@@ -37,8 +37,6 @@ def home(limit: int = 20 , db: Session = Depends(get_db)):
 
         return applications[:limit]
     except Exception as e:
-        logger.exception('Failed to fetch application', exc_info=True)
-        
         
         
 
