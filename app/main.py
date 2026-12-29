@@ -37,17 +37,8 @@ def home(limit: int = 20 , db: Session = Depends(get_db)):
 
         return applications[:limit]
     except Exception as e:
+        logger.debug(f'failed {e}')
         
         
-
-
-
-
-
-
-
-
-if __name__ == '__main__':
-    uvicorn.run("main:app", host= "127.0.0.1", port=8000 , reload=True)
 
 
