@@ -4,10 +4,10 @@ COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
 
 WORKDIR /app 
 
-COPY project.toml uv.lock ./ 
+COPY pyproject.toml uv.lock ./ 
 RUN uv sync --frozen --no-install-project 
 
 COPY . .
 RUN uv sync --frozen
 
-CMD ["uv", "run", "fastapi", "dev", "--host", "0.0.0.0"]
+CMD ["sh", "-c", "uv run alembic upgrade head && uv run fastapi run --host 0.0.0.0 --port 8200"]
