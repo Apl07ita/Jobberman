@@ -9,3 +9,5 @@ HOW TO RUN
 1. Git clone 
 2. cp .env.example to .env and set your enviroment variables 
 3. then docker compose up --build 
+
+Access through openapi doc
